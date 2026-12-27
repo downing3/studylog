@@ -23,7 +23,7 @@ def total_minutes(sessions: list[Session]) -> int:
 
 def last_seven_days(sessions: list[Session], today: date) -> list[Session]:
     """Return sessions from the 7 days ending on, and including, today."""
-    start = today - timedelta(days=7)
+    start = today - timedelta(days=6)
     return [session for session in sessions if start <= session.day <= today]
 
 
