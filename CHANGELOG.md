@@ -4,6 +4,7 @@ What changed for people who use studylog. Versions follow [Semantic Versioning](
 
 ## Unreleased
 
+- Add `stats` to show the total time per topic.
 - Fix `week` counting 8 days instead of 7.
 
 ## 0.1.0
