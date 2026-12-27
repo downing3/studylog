@@ -39,3 +39,18 @@ def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit):
         main(["--version"])
     assert "studylog 0.1.0" in capsys.readouterr().out
+
+
+def test_stats_prints_the_total_for_each_topic(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    main(["add", "python", "90"])
+    main(["add", "python", "45"])
+    capsys.readouterr()  # Discard what "add" printed.
+    assert main(["stats"]) == 0
+    assert capsys.readouterr().out == "python  2h 15m\n"
+
+
+def test_stats_when_empty(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["stats"]) == 0
+    assert capsys.readouterr().out == "No sessions yet.\n"

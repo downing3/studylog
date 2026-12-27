@@ -11,6 +11,7 @@ from studylog.sessions import (
     Session,
     format_minutes,
     last_seven_days,
+    minutes_by_topic,
     total_minutes,
 )
 
@@ -36,6 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("list", help="show every session")
     commands.add_parser("week", help="show the total for the last 7 days")
+    commands.add_parser("stats", help="show the total time per topic")
     return parser
 
 
@@ -60,4 +62,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "week":
         recent = last_seven_days(sessions, date.today())
         print(f"Last 7 days: {format_minutes(total_minutes(recent))}")
+    elif args.command == "stats":
+        if not sessions:
+            print("No sessions yet.")
+        for topic, minutes in minutes_by_topic(sessions):
+            print(f"{topic}  {format_minutes(minutes)}")
     return 0
