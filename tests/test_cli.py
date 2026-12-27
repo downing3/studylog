@@ -33,3 +33,9 @@ def test_week_counts_a_session_logged_today(
 def test_add_reports_invalid_minutes(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["add", "git", "0"]) == 2
     assert "error: minutes must be greater than 0" in capsys.readouterr().err
+
+
+def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        main(["--version"])
+    assert "studylog 0.1.0" in capsys.readouterr().out

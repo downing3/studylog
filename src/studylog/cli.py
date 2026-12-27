@@ -4,6 +4,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 from datetime import date
+from importlib.metadata import version
 
 from studylog import storage
 from studylog.sessions import (
@@ -17,6 +18,9 @@ from studylog.sessions import (
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="studylog", description="Log study sessions from the command line."
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"studylog {version('studylog')}"
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
