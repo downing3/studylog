@@ -30,6 +30,12 @@ def test_last_seven_days_drops_old_sessions() -> None:
     assert last_seven_days([recent, old], TODAY) == [recent]
 
 
+def test_last_seven_days_covers_exactly_seven_days() -> None:
+    first_day = Session("git", 60, date(2026, 3, 9))
+    too_old = Session("git", 60, date(2026, 3, 8))
+    assert last_seven_days([first_day, too_old], TODAY) == [first_day]
+
+
 @pytest.mark.parametrize("minutes", [0, -5])
 def test_session_rejects_minutes_that_are_not_positive(minutes: int) -> None:
     with pytest.raises(ValueError, match="greater than 0"):
