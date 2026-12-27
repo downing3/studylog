@@ -1,0 +1,35 @@
+from pathlib import Path
+
+import pytest
+
+from studylog.cli import main
+
+
+@pytest.fixture(autouse=True)
+def temporary_log(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Point every test at its own empty file, never at your real log."""
+    monkeypatch.setenv("STUDYLOG_FILE", str(tmp_path / "log.json"))
+
+
+def test_add_then_list(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["add", "git", "90", "--date", "2026-03-15"]) == 0
+    assert main(["list"]) == 0
+    assert "2026-03-15  git  1h 30m" in capsys.readouterr().out
+
+
+def test_list_when_empty(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["list"]) == 0
+    assert capsys.readouterr().out.startswith("No sessions")
+
+
+def test_week_counts_a_session_logged_today(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    main(["add", "git", "30"])
+    main(["week"])
+    assert "Last 7 days: 30m" in capsys.readouterr().out
+
+
+def test_add_reports_invalid_minutes(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["add", "git", "0"]) == 2
+    assert "error: minutes must be greater than 0" in capsys.readouterr().err
