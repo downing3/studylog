@@ -19,7 +19,7 @@ def test_add_then_list(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_list_when_empty(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["list"]) == 0
-    assert capsys.readouterr().out.startswith("No sessions")
+    assert capsys.readouterr().out == "No sessions yet. Try: studylog add git 30\n"
 
 
 def test_week_counts_a_session_logged_today(
@@ -53,4 +53,4 @@ def test_stats_prints_the_total_for_each_topic(
 
 def test_stats_when_empty(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["stats"]) == 0
-    assert capsys.readouterr().out == "No sessions yet.\n"
+    assert capsys.readouterr().out == "No sessions yet. Try: studylog add git 30\n"
