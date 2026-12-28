@@ -56,7 +56,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Logged {format_minutes(session.minutes)} of {session.topic}")
     elif args.command == "list":
         if not sessions:
-            print("No sessions yet.")
+            print("No sessions yet. Try: studylog add git 30")
         for session in sorted(sessions, key=lambda s: s.day):
             print(f"{session.day}  {session.topic}  {format_minutes(session.minutes)}")
     elif args.command == "week":
@@ -64,7 +64,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Last 7 days: {format_minutes(total_minutes(recent))}")
     elif args.command == "stats":
         if not sessions:
-            print("No sessions yet.")
+            print("No sessions yet. Try: studylog add git 30")
         for topic, minutes in minutes_by_topic(sessions):
             print(f"{topic}  {format_minutes(minutes)}")
     return 0
